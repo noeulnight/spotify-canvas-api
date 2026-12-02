@@ -15,6 +15,8 @@ RUN pnpm run build
 
 FROM node:24.23.0-alpine
 
+RUN apk upgrade --no-cache
+
 RUN corepack enable && corepack prepare pnpm@10.27.0 --activate
 
 WORKDIR /app
