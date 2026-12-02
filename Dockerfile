@@ -1,4 +1,4 @@
-FROM node:24-alpine AS builder
+FROM node:24.23.0-alpine AS builder
 
 RUN corepack enable && corepack prepare pnpm@10.27.0 --activate
 
@@ -13,7 +13,7 @@ COPY src ./src
 
 RUN pnpm run build
 
-FROM node:24-alpine
+FROM node:24.23.0-alpine
 
 RUN corepack enable && corepack prepare pnpm@10.27.0 --activate
 
